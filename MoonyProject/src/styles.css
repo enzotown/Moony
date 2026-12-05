@@ -1,0 +1,226 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lilita One", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-violet: var(--violet);
+  --color-azure: var(--azure);
+  --color-panel: var(--panel);
+  --color-media-shade: var(--media-shade);
+  --color-media-foreground: var(--media-foreground);
+  --color-ring-offset-background: var(--background);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --media-shade: oklch(0.08 0 0);
+  --media-foreground: oklch(0.99 0 0);
+  --background: oklch(0.09 0 0);
+  --foreground: oklch(0.96 0.005 280);
+  --card: oklch(0.15 0.008 290);
+  --card-foreground: oklch(0.96 0.005 280);
+  --popover: oklch(0.14 0.008 290);
+  --popover-foreground: oklch(0.96 0.005 280);
+  --panel: oklch(0.19 0.014 275 / 64%);
+  --primary: oklch(0.62 0.24 295);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.2 0.015 290);
+  --secondary-foreground: oklch(0.94 0.005 280);
+  --muted: oklch(0.22 0.01 280);
+  --muted-foreground: oklch(0.66 0.015 280);
+  --accent: oklch(0.3 0.09 295);
+  --accent-foreground: oklch(0.97 0 0);
+  --destructive: oklch(0.63 0.21 22);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.78 0.17 150);
+  --warning: oklch(0.8 0.15 80);
+  --violet: oklch(0.68 0.2 295);
+  --azure: oklch(0.75 0.15 205);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.62 0.24 295);
+  --gradient-accent: linear-gradient(120deg, var(--violet), var(--azure));
+  --shadow-glow: 0 12px 42px -14px oklch(0.62 0.24 295 / 50%);
+  --sidebar: oklch(0.07 0 0);
+  --sidebar-foreground: oklch(0.9 0.005 280);
+  --sidebar-primary: oklch(0.62 0.24 295);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.2 0.014 275);
+  --sidebar-accent-foreground: oklch(0.97 0 0);
+  --sidebar-border: oklch(1 0 0 / 6%);
+  --sidebar-ring: oklch(0.62 0.24 295);
+}
+
+.preview-shell {
+  color-scheme: light;
+  --background: oklch(0.975 0.003 220);
+  --foreground: oklch(0.25 0.012 220);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --secondary: oklch(0.94 0.005 220);
+  --secondary-foreground: var(--foreground);
+  --muted-foreground: oklch(0.48 0.014 220);
+  --border: oklch(0.87 0.008 220);
+  --input: var(--border);
+  --accent: oklch(0.92 0.012 177);
+  --accent-foreground: var(--foreground);
+  --primary: oklch(0.64 0.13 177);
+  --primary-foreground: oklch(1 0 0);
+}
+
+@utility glass {
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+}
+@utility bg-accent-gradient {
+  background-image: var(--gradient-accent);
+}
+@utility text-accent-gradient {
+  background-image: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: oklch(1 0 0 / 10%); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
+}
+
+.game-collage-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(130px, 1fr));
+  gap: 34px;
+  width: max(110%, 1000px);
+  transform: rotate(-12deg) translate(-4%, -14%);
+}
+.game-collage-tile {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  transform: rotate(8deg);
+}
+.game-collage-tile:nth-child(3n) { transform: rotate(-6deg) translateY(28px); }
+.game-collage-tile:nth-child(3n + 1) { transform: rotate(14deg); }
+
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes wobble { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-8deg) scale(1.08); } 75% { transform: rotate(8deg) scale(1.08); } }
+@utility animate-rise { animation: rise .45s cubic-bezier(.2,.8,.2,1) both; }
+@utility animate-wobble { animation: wobble .6s ease-in-out; }
+
+.game-frame:fullscreen { display: flex; flex-direction: column; border-radius: 0; }
+.game-frame:fullscreen > .game-stage { aspect-ratio: auto; flex: 1; }
+@utility sticker { box-shadow: 0 4px 0 0 var(--accent); }
+@utility sticker-hover { box-shadow: 0 8px 0 0 var(--primary); }
+
+/* Themes (picked in the header, saved per device) */
+[data-theme="gx"] {
+  --background: oklch(0.12 0.02 15); --card: oklch(0.17 0.03 12); --secondary: oklch(0.2 0.035 12); --muted: oklch(0.22 0.03 12);
+  --primary: oklch(0.6 0.24 12); --ring: oklch(0.6 0.24 12); --accent: oklch(0.32 0.12 12); --violet: oklch(0.6 0.24 12);
+  --sidebar: oklch(0.1 0.02 15); --sidebar-primary: oklch(0.6 0.24 12); --border: oklch(0.6 0.24 12 / 18%);
+  --shadow-glow: 0 12px 42px -10px oklch(0.6 0.24 12 / 60%);
+}
+[data-theme="gx"] body { background-image: radial-gradient(ellipse at 80% 0%, oklch(0.6 0.24 12 / 18%), transparent 50%), linear-gradient(115deg, transparent 60%, oklch(0.6 0.24 12 / 6%) 60% 62%, transparent 62%); background-attachment: fixed; }
+[data-theme="retro"] {
+  color-scheme: light;
+  --background: oklch(0.95 0.008 90); --foreground: oklch(0.15 0 0); --card: oklch(1 0 0); --card-foreground: oklch(0.15 0 0);
+  --popover: oklch(1 0 0); --popover-foreground: oklch(0.15 0 0);
+  --secondary: oklch(1 0 0); --secondary-foreground: oklch(0.15 0 0); --muted: oklch(0.9 0.01 90); --muted-foreground: oklch(0.4 0 0);
+  --primary: oklch(0.6 0.22 300); --accent: oklch(0.15 0 0); --accent-foreground: oklch(1 0 0); --border: oklch(0.15 0 0); --input: oklch(0.15 0 0);
+  --sidebar: oklch(0.15 0 0); --sidebar-foreground: oklch(0.95 0 0); --sidebar-accent: oklch(0.25 0 0);
+  --radius: 0.1rem;
+}
+[data-theme="retro"] body { background-image: linear-gradient(oklch(0.15 0 0 / 5%) 1px, transparent 1px), linear-gradient(90deg, oklch(0.15 0 0 / 5%) 1px, transparent 1px); background-size: 24px 24px; }
+[data-theme="retro"] header { background: oklch(0.15 0 0); color: oklch(0.97 0 0); border-bottom: 4px solid transparent; border-image: linear-gradient(90deg, oklch(0.65 0.22 300), oklch(0.63 0.22 25), oklch(0.85 0.17 90), oklch(0.72 0.17 150), oklch(0.7 0.15 230)) 1; }
+[data-theme="retro"] h1, [data-theme="retro"] h2 { text-transform: uppercase; }
+[data-theme="landscape"], [data-theme="portrait"] {
+  --background: oklch(0.1 0.004 290); --card: oklch(0.17 0.012 290); --secondary: oklch(0.22 0.014 290);
+  --sidebar: var(--background); --radius: 0.5rem;
+}
+.console-toolbar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 1rem; padding: 0.75rem 2rem; }
+.console-feature { height: 290px; }
+.console-game-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem; }
+[data-theme="portrait"] .console-home { max-width: 800px; }
+[data-theme="portrait"] .console-game-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.console-shell .play-layout { display: block; max-width: 1400px; margin-inline: auto; }
+.console-shell .play-next { display: none; }
+.console-shell .game-stage { aspect-ratio: auto; height: 65dvh; min-height: 340px; }
+[data-theme="portrait"] .console-shell .play-layout { max-width: 800px; }
+.console-shell .game-frame:fullscreen > .game-stage { height: auto; }
+.launch-overlay { animation: launch-in .65s ease-out both; }
+.game-frame > div:last-child { flex-wrap: wrap; }
+.game-frame > div:last-child > div { flex-wrap: wrap; }
+@keyframes launch-in { 0% { opacity: 0; transform: scale(.96); } 25%,75% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.04); } }
+@media (max-width: 640px) {
+  .console-toolbar { gap: .25rem; padding: .5rem; flex-wrap: wrap; }
+  .console-toolbar > a span { display: none; }
+  .console-feature { height: 260px; }
+  .console-game-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+  .console-shell .game-stage { height: 65dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
